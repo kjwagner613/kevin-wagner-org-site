@@ -295,7 +295,7 @@ a {
   padding: clamp(1rem, 2vw, 1.3rem);
   background: var(--silver-tray);
   box-shadow: var(--shadow);
-  margin-bottom: .75rem;
+  margin-bottom: 1.5rem;
 }
 
 .card-gold {
