@@ -286,6 +286,7 @@ a {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1.15rem;
+
 }
 
 .card {
@@ -293,7 +294,8 @@ a {
   border-radius: 8px;
   padding: clamp(1rem, 2vw, 1.3rem);
   background: var(--silver-tray);
-  box-shadow: var(--shadow)
+  box-shadow: var(--shadow);
+  margin-bottom: .75rem;
 }
 
 .card-gold {
@@ -739,6 +741,7 @@ a {
 * {
   box-sizing: border-box;
 }
+
 /* 
 body {
   padding-bottom: 50px;
@@ -756,17 +759,18 @@ body {
   background-attachment: fixed;
   background-size: cover; */
 
-  background:
-    radial-gradient(circle at 10% 15%, #0011ff 0%, #5405e6 65%),
-    linear-gradient(20deg, #142881 80%, #5405e6 48%, #0011ff  100%);
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  background-size: cover;
+background: radial-gradient(circle at 10% 15%, #0011ff 0%, #5405e6 65%),
+linear-gradient(20deg, #142881 80%, #5405e6 48%, #0011ff 100%);
+background-repeat: no-repeat;
+background-attachment: fixed;
+background-size: cover;
 
 
-  font-size: 1.1rem;
-  /* Changed from vw to rem for better readability */
-} */
+font-size: 1.1rem;
+/* Changed from vw to rem for better readability */
+}
+
+*/
 
 /* Layout */
 .page-container {
@@ -784,9 +788,9 @@ body {
   padding: 40px;
   border-radius: 15px;
   background:
-  radial-gradient(circle at center, #FFD93B 0%, #FF9F1C 60%, #FF6F59 100%);
-border-radius: 12px;
-box-shadow: 0 0 15px 5px rgba(255, 159, 28, 0.6);
+    radial-gradient(circle at center, #FFD93B 0%, #FF9F1C 60%, #FF6F59 100%);
+  border-radius: 12px;
+  box-shadow: 0 0 15px 5px rgba(255, 159, 28, 0.6);
 
   /* background: radial-gradient(circle at 20% 20%, rgba(105, 100, 91, 0.65), rgba(255, 249, 239, 0) 45%),
     linear-gradient(160deg, #3b4653 0%, #456d92 48%, #886e47 100%); */
