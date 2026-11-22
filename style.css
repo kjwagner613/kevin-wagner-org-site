@@ -114,7 +114,9 @@ body {
   line-height: 1.04;
   margin: 0.35rem 0 1rem;
   white-space: nowrap;
-  display: inline-block;
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
   padding-bottom: 0.08em;
   background: linear-gradient(180deg, #f6fbff 0%, #d6e6f5 56%, #b8cfe3 100%);
   -webkit-background-clip: text;
@@ -149,6 +151,11 @@ body {
   letter-spacing: 0.09em;
   color: #dbe8f3;
   white-space: nowrap;
+}
+
+.hero-copy .eyebrow {
+  max-width: none;
+  text-align: center;
 }
 
 .video-shell {
@@ -966,4 +973,8 @@ a:hover {
   #logo {
     width: min(200px, 60%);
   }
+}
+
+.center {
+  text-align: center;
 }
