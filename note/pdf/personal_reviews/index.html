@@ -442,8 +442,8 @@
           <em>Review Collection</em>
         </span>
       </div>
-      <button class="btn" id="prev" type="button" aria-label="Previous page">Prev</button>
-      <button class="btn" id="next" type="button" aria-label="Next page">Next</button>
+      <button class="btn" id="prev" type="button" aria-label="Previous page or review">Prev</button>
+      <button class="btn" id="next" type="button" aria-label="Next page or review">Next</button>
       <button class="btn" id="zoom-out" type="button" aria-label="Zoom out">-</button>
       <button class="btn" id="zoom-in" type="button" aria-label="Zoom in">+</button>
       <button class="btn" id="view-library" type="button" aria-label="All reviews">Reviews</button>
@@ -892,13 +892,50 @@
         queueRenderPage(state.pageNum);
       }
 
-      prevBtn.addEventListener("click", function () {
-        goToPage(state.pageNum - 1);
-      });
+      function goToAdjacentReview(offset) {
+        var cards = document.querySelectorAll(".review-card");
+        var currentIndex = -1;
+        for (var i = 0; i < cards.length; i += 1) {
+          if (cards[i].getAttribute("data-pdf") === state.pdfPath) {
+            currentIndex = i;
+            break;
+          }
+        }
+        if (currentIndex === -1) {
+          return;
+        }
+        var targetCard = cards[currentIndex + offset];
+        if (!targetCard) {
+          return;
+        }
+        openReview(targetCard.getAttribute("data-pdf"));
+      }
 
-      nextBtn.addEventListener("click", function () {
-        goToPage(state.pageNum + 1);
-      });
+      function goToPrevious() {
+        if (!state.pdfDoc) {
+          return;
+        }
+        if (state.pageNum > 1) {
+          goToPage(state.pageNum - 1);
+        } else {
+          goToAdjacentReview(-1);
+        }
+      }
+
+      function goToNext() {
+        if (!state.pdfDoc) {
+          return;
+        }
+        if (state.pageNum < state.pageCount) {
+          goToPage(state.pageNum + 1);
+        } else {
+          goToAdjacentReview(1);
+        }
+      }
+
+      prevBtn.addEventListener("click", goToPrevious);
+
+      nextBtn.addEventListener("click", goToNext);
 
       zoomInBtn.addEventListener("click", function () {
         state.scale = Math.min(3, state.scale + 0.15);
@@ -947,10 +984,10 @@
           return;
         }
         if (event.key === "ArrowRight") {
-          goToPage(state.pageNum + 1);
+          goToNext();
         }
         if (event.key === "ArrowLeft") {
-          goToPage(state.pageNum - 1);
+          goToPrevious();
         }
       });
 
